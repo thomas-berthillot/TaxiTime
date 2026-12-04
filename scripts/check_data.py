@@ -43,7 +43,12 @@ for index, row in longest_30.iterrows():
     taxi = row['TaxiOut']
     month = row['Month']
     day = row['DayofMonth']
-    print(f"Longest TaxiOut : {taxi} (Mois : {month}, Jour du mois : {day})")
+    airline = row["Reporting_Airline"]
+    tail = row['Tail_Number']
+    dest = row['Dest']
+    deptime = row['CRSDepTime']
+    depdelay = row['DepDelay']
+    print(f"Longest TaxiOut : {taxi} (M:{month},D:{day}),{airline},{tail},{dest},{deptime},{depdelay}")
 
 print("\n--- Smallest TaxiOut ---")
 smallest_30 = df.nsmallest(30, 'TaxiOut')
@@ -51,4 +56,14 @@ for index, row in smallest_30.iterrows():
     taxi = row['TaxiOut']
     month = row['Month']
     day = row['DayofMonth']
-    print(f"Smallest TaxiOut : {taxi} (Mois : {month}, Jour du mois : {day})")
+    airline = row["Reporting_Airline"]
+    tail = row['Tail_Number']
+    dest = row['Dest']
+    deptime = row['CRSDepTime']
+    depdelay = row['DepDelay']
+    print(f"Smallest TaxiOut : {taxi} (M:{month},D:{day}),{airline},{tail},{dest},{deptime},{depdelay}")
+
+
+print("\nSats by airline")
+
+print(df.groupby("Reporting_Airline")["TaxiOut"].agg(["count", "mean", "median", "std"]))
