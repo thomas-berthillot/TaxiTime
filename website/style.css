@@ -1,0 +1,49 @@
+.select,
+input[type="date"],
+button {
+    background-color: rgba(128, 128, 128, 0.25);
+    border-radius: 5px;
+    width: 180px;
+    height: 36px;
+    text-align: center;
+    border: 1px solid;
+    box-sizing: border-box;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+button:hover {
+    background-color: rgba(128, 128, 128, 0.85);
+    cursor: pointer;
+    border: 1px solid black;
+}
+
+#status {
+    min-height: 20px;
+}
+
+#result {
+    text-align: center;
+}

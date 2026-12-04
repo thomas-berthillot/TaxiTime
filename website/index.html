@@ -3,9 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taxi Time</title>
+
+    <title>TaxiTime</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+    <main id="container">
+
+        <h1>TaxiTime</h1>
+
+        <p>Departure airport: JFK</p>
+
+        <form id="prediction-form">
+
+            <label for="flight-date">Date</label>
+            <input type="date" id="flight-date" required>
+
+            <label for="hour">Departure hour</label>
+            <select class="select" id="hour" required>
+                <option value="">-- Hour --</option>
+            </select>
+
+            <label for="airline">Airline</label>
+            <select class="select" id="airline" required>
+                <option value="">-- Airline --</option>
+            </select>
+
+            <label for="destination">Destination</label>
+            <select class="select" id="destination" required>
+                <option value="">-- Destination --</option>
+            </select>
+
+            <button type="submit" id="predict-button">Predict</button>
+
+        </form>
+
+        <p id="status"></p>
+
+        <section id="result" hidden>
+            <h2>Estimated Taxi-Out</h2>
+            <p id="prediction-value"></p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
