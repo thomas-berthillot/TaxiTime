@@ -89,10 +89,6 @@ async function predictFlight() {
     }
 }
 
-if (!response.ok) {
-    throw new Error(data.detail || `HTTP error: ${response.status}`);
-}
-
 
 predictionForm.addEventListener("submit", async (event) => {
     event.preventDefault();
