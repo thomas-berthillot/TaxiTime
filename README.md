@@ -1,105 +1,83 @@
 # TaxiTime
 
-**Personal project — Machine Learning & Data Analysis**
+**Personal project — Machine Learning**
 
-TaxiTime is a machine learning project focused on predicting aircraft taxi-out times at John F. Kennedy International Airport (JFK).
+[Try It](https://taxitime-zmwg.onrender.com/)
 
-The goal is to estimate how long an aircraft will spend taxiing between leaving its gate and taking off, using historical flight data and information available before departure.
+TaxiTime is a personal project built to learn Machine Learning by predicting aircraft taxi-out times at John F. Kennedy International Airport (JFK).
 
-**Status: In progress**
+The main goal was to understand and apply basic ML concepts in Python using libraries such as Pandas, SKLearn, Matplotlib.
 
-## Objective
+## How it works
 
-Taxi-out times can vary depending on traffic, departure schedules, airline operations and airport conditions.
+The model estimates the time between an aircraft leaving its gate and taking off, using information available before departure.
 
-TaxiTime explores whether historical flight data can be used to predict these durations.
+The project follows these steps:
 
-## Dataset
+1. **Data preparation:** Processed the 2025 BTS On-Time Performance dataset and selected flights departing from JFK.
+2. **Data analysis:** Explored taxi-out distributions and differences across airlines, destinations, departure times and days.
+3. **Feature engineering:** Added cyclical time features, one-hot encoding and a historical departure traffic indicator.
+4. **Model training:** Compared a median baseline, Linear Regression and Random Forest.
+5. **Evaluation:** Compared predictions using MAE, RMSE and R².
+6. **Deployment:** Saved the final model with Joblib and made it accessible through a Python API and a simple web interface.
 
-The project uses the **Reporting Carrier On-Time Performance** dataset provided by the US Bureau of Transportation Statistics (BTS).
+![Taxi-out distribution](taxiout_visuals/taxiout_hist1.png)
+![Taxi-out boxplot](taxiout_visuals/taxiout_box1.png)
 
-The dataset contains historical flight information, including:
-- Scheduled departure times
-- Airlines and flight numbers
-- Origin and destination airports
-- Aircraft information
-- Actual departure times
-- Taxi-out durations
-- Flight cancellations and delays
+## Results
 
-### Current dataset
+Models were evaluation was established using a chronological split: January–September 2025 for training and October–December 2025 for testing.
 
-- Year: 2025
-- Source: Bureau of Transportation Statistics
-- Period: January to December 2025
-- Format: Monthly ZIP archives containing CSV files
-- Airport: JFK (`Origin == "JFK"`)
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Median baseline | 9.87 min | 15.35 min | -0.0468 |
+| Linear Regression | **9.60 min** | **15.12 min** | -0.0155 |
+| Random Forest | 10.20 min | 15.45 min | -0.0614 |
 
-The dataset only covers flights included in the BTS reporting system.
-
-### 1. Data preparation
-
-- Load the monthly BTS archives.
-- Combine the monthly datasets.
-- Filter flights departing from JFK.
-- Inspect missing values and inconsistent records.
-- Prepare the dataset for analysis.
-
-### 2. Exploratory Data Analysis
-
-The next step is to understand how taxi-out times vary.
-
-Areas to investigate include:
-- Departure time and time of day
-- Day of the week
-- Seasonal patterns
-- Airline differences
-- Destination differences
-- Distribution of taxi-out durations
-
-## Technologies
-
-### Currently used
-- Python
-- Pandas
-
-### Planned
-- NumPy
-- Matplotlib
-- Scikit-learn
+Linear Regression performed best, although the improvement over the baseline was small.
+The final model was then retrained using the complete 2025 dataset.
 
 ## Project structure
 
 ```text
 TaxiTime/
 ├── data/
-│   ├── raw/
-│   │   └── bts/
-│   ├── processed/
-│   └── sample/
+│   └── processed/          # Processed JFK datasets
 ├── models/
-├── notebooks/
+│   └── taxitime_v1.joblib  # Trained model and preprocessing
 ├── scripts/
-├── src/
-├── README.md
-└── requirements.txt
+│   ├── prepare_bts.py      # BTS data extraction and filtering
+│   ├── prepare_training_data.py
+│   ├── check_data.py       # Data checks
+│   ├── visualise_data.py   # Exploratory plots
+│   ├── train_model_tests.py
+│   ├── train_model_export.py
+│   └── predict.py
+├── taxiout_visuals/        # Matplotlib plots
+├── website/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── api.py                  # FastAPI backend
+├── requirements.txt
+└── README.md
 ```
 
-Raw datasets and the Python virtual environment are kept outside the Git repository.
+## Technologies
 
-## Data sources
+Python, Pandas, NumPy, Matplotlib, Scikit-learn, Joblib, FastAPI, HTML, CSS and JavaScript.
 
-- [BTS — Reporting Carrier On-Time Performance](https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ)
-- [BTS — Dataset field definitions](https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ)
-- [BTS — Monthly data archives](https://www.transtats.bts.gov/PREZIP/)
+## Limitations
 
-## Current progress
+The current version uses only one year of data from JFK. It does not include information about weather, aircraft positions, runway assignments or real-time ground traffic.
 
-- [x] Download the 12 monthly BTS archives for 2025
-- [x] Set up the Python environment and project structure
-- [ ] Complete and validate data preprocessing
-- [ ] Exploratory data analysis
-- [ ] Feature engineering
-- [ ] Train baseline and regression models
-- [ ] Evaluate and compare model performance
-- [ ] Document final results
+`HourlyTraffic` is a historical departure-volume indicator, not a direct a real measurement.
+
+The results show that feature quality and available data are important limitations of the current model.
+
+## Future improvements
+
+- Add historical data from previous years.
+- Explore additional operational and weather features.
+- Improve model evaluation and tuning.
+- Test the approach on other airports.
