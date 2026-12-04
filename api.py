@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from datetime import date
+from fastapi.middleware.cors import CORSMiddleware
 
 from scripts.predict import (
     predict_flight,
@@ -12,6 +13,16 @@ app = FastAPI(
     title="TaxiTime API",
     description="Aircraft taxi-out time prediction API",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://taxitime-zmwg.onrender.com"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"]
 )
 
 class FlightRequest(BaseModel):
