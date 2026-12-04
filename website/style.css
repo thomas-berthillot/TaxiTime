@@ -26,12 +26,18 @@ form {
 }
 
 h1 {
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 }
 
 body {
     margin: 0;
     padding: 0;
+}
+
+.p {
+    text-align: center;
+    width: 70vw;
+    margin-bottom: 50px;
 }
 
 button:hover {
